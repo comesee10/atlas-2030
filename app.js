@@ -798,12 +798,12 @@ function photoHero(seed, note) {
     'sizes="100vw" alt="' + h(note || p.alt) + '" loading="lazy" decoding="async">' +
     '<figcaption><span>' + h(note || p.alt) + '</span>' + photoCreditOf(key) + '</figcaption></figure>';
 }
-var ES_SEARCH = '<svg class="es-ico" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="109" height="53" rx="8" stroke-dasharray="4 6" opacity=".5"/><path d="M16 16c8 6 6 16 14 20M30 12c6 8 2 18 10 24" opacity=".35"/><path d="M104 14c-8 5-6 15-15 18" opacity=".35"/><circle class="acc" cx="68" cy="30" r="13"/><path class="acc" d="m78 40 9 9"/><path d="M62 30h12" opacity=".8"/></svg>';
-var ES_FAV = '<svg class="es-ico" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="109" height="53" rx="8" stroke-dasharray="4 6" opacity=".5"/><path d="M16 44c10-4 8-16 18-18" opacity=".35"/><path class="acc" d="m60 15 4.9 10 11 1.6-8 7.7 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.7 11-1.6z" stroke-dasharray="5 4"/><path d="M92 50h12M92 45h6" opacity=".35"/></svg>';
-var ES_COMPASS = '<svg class="es-ico" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="109" height="53" rx="8" stroke-dasharray="4 6" opacity=".5"/><circle class="acc" cx="60" cy="32" r="15"/><path class="acc" d="M60 20 66 32 60 44 54 32z"/><circle cx="60" cy="32" r="1.5" fill="currentColor" stroke="none"/><path d="M60 12v4M60 50v4M40 32h-4M84 32h-4" opacity=".45"/></svg>';
-var ES_SEARCH = '<svg class="es-ico" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="109" height="53" rx="8" stroke-dasharray="4 6" opacity=".5"/><path d="M16 16c8 6 6 16 14 20M30 12c6 8 2 18 10 24" opacity=".35"/><path d="M104 14c-8 5-6 15-15 18" opacity=".35"/><circle class="acc" cx="68" cy="30" r="13"/><path class="acc" d="m78 40 9 9"/><path d="M62 30h12" opacity=".8"/></svg>';
-var ES_FAV = '<svg class="es-ico" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="109" height="53" rx="8" stroke-dasharray="4 6" opacity=".5"/><path d="M16 44c10-4 8-16 18-18" opacity=".35"/><path class="acc" d="m60 15 4.9 10 11 1.6-8 7.7 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.7 11-1.6z" stroke-dasharray="5 4"/><path d="M92 50h12M92 45h6" opacity=".35"/></svg>';
-var ES_COMPASS = '<svg class="es-ico" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="109" height="53" rx="8" stroke-dasharray="4 6" opacity=".5"/><circle class="acc" cx="60" cy="32" r="15"/><path class="acc" d="M60 20 66 32 60 44 54 32z"/><circle cx="60" cy="32" r="1.5" fill="currentColor" stroke="none"/><path d="M60 12v4M60 50v4M40 32h-4M84 32h-4" opacity=".45"/></svg>';
+var ES_SEARCH = '';
+var ES_FAV = '';
+var ES_COMPASS = '';
+var ES_SEARCH = '';
+var ES_FAV = '';
+var ES_COMPASS = '';
 /* Карточка сферы с фотографией: фото лежит фоном, текст — поверх затемнения. */
 function sphereCard(code, href, extraClass) {
   var img = spherePhoto(code, '400');
@@ -814,7 +814,7 @@ function sphereCard(code, href, extraClass) {
       ? '<img src="' + h(img) + '" srcset="' + h(img) + ' 400w, ' + h(img8) + ' 800w" sizes="(max-width:760px) 46vw, 360px" alt="" width="400" height="267" loading="lazy" decoding="async">'
       : '') + '</span>' +
     '<span class="sph-body">' +
-    '<span class="c">' + sphereIcon(code) + h(code) + '</span>' +
+    '<span class="c">' + h(code) + '</span>' +
     '<span class="sph-text">' +
     '<span class="n">' + h(s.name) + '</span>' +
     '<span class="m">' + s.count + ' ' + plural(s.count, 'профессия', 'профессии', 'профессий') + '</span>' +
@@ -1452,7 +1452,7 @@ var cmpHtml = list.length
 ? '<ul class="ch-list">' + list.map(function (p) {
 return '<li><a href="#/professions/' + h(p.slug) + '" data-choice-close>' + h(p.title) + '</a>' +
 '<span class="mono" title="Индекс спроса">' + p.index + '</span>' +
-'<button class="ch-x" data-choice-del="' + h(p.slug) + '" aria-label="Убрать из сравнения: ' + h(p.title) + '" title="Убрать">✕</button></li>';
+'<button class="ch-x" data-choice-del="' + h(p.slug) + '" aria-label="Убрать из сравнения: ' + h(p.title) + '" title="Убрать">×</button></li>';
 }).join('') + '</ul>' +
 '<div class="ch-acts">' +
 '<button class="btn btn-sm btn-primary" data-choice-cmp' + (list.length < 2 ? ' disabled' : '') + '>Сравнить</button>' +
@@ -2680,7 +2680,7 @@ add('Только платное обучение', 'Программы с ук�
 if (/календар/.test(nq)) add('Календарь приёмной кампании', 'Помесячно: после 11 и после 9 класса', '#/calendar', 'К');
 if (/^карт|карта\b/.test(nq)) add('Объёмная карта России', 'Города с вузами на 3D-карте', '#/map', 'М');
 if (/сравн/.test(nq)) add('Сравнение профессий и вузов', 'До трёх позиций рядом', '#/compare', 'С');
-if (/избран/.test(nq)) add('Избранное', 'Профессии, отмеченные звёздочкой', '#/favorites', '★');
+if (/избран/.test(nq)) add('Избранное', 'Сохранённые профессии', '#/favorites', '');
 if (/методолог/.test(nq)) add('Методология', 'Формулы, источники и границы данных', '#/methodology', 'М');
 return out;
 }
@@ -2856,11 +2856,6 @@ var el = document.getElementById(id); if (el) el.remove();
 function idxClass(v) {
 return v >= 90 ? ' idx-hi' : (v >= 75 ? ' idx-mid' : ' idx-low');
 }
-var FAV_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.9z"/></svg>';
-function favButton(p, cls) {
-var on = isFavorite(p.slug);
-return '<button class="fav-btn' + (cls ? ' ' + cls : '') + '" type="button" data-fav="' + h(p.slug) + '" data-title="' + h(p.title) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + (on ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + h(p.title) + '" title="' + (on ? 'В избранном' : 'В избранное') + '">' + FAV_ICON + '</button>';
-}
 /* Графическая метка профессии: сетка точек, узор которой выводится
    из slug. Одна и та же профессия всегда получает один и тот же знак. */
 var SPHERE_MARK_COLOR = {
@@ -2891,12 +2886,12 @@ return '<svg class="pmark" viewBox="0 0 40 40" aria-hidden="true" style="color:'
 function fcard(p) {
 return '<div class="fcard-wrap reveal">' +
 '<a class="panel fcard" href="#/professions/' + p.slug + '">' +
-'<span class="pmark-bg">' + profMark(p.slug, p.sphereCode) + '</span>' +
-'<div class="top"><span class="code">' + sphereIcon(p.sphereCode) + h(p.sphere) + '</span><span class="idx' + idxClass(p.index) + '">' + p.index + '</span></div>' +
+
+'<div class="top"><span class="code">' + h(p.sphereCode) + ' · ' + h(p.sphere) + '</span><span class="idx' + idxClass(p.index) + '">' + p.index + '</span></div>' +
 '<h3>' + h(p.title) + '</h3>' +
 '<p>' + h(p.desc) + '</p>' +
 '<div class="bot"><span class="g">+' + p.growth + '% к 2030' + sparkline(p.slug, p.growth) + '</span><span>' + h(p.salary) + '</span></div>' +
-'</a>' + favButton(p) + '</div>';
+'</a></div>';
 }
 function uniMini(u) {
 var org = isOrgCard(u);
@@ -3229,17 +3224,16 @@ return '<button class="chip" data-sphere="' + h(code) + '" aria-pressed="' + (ac
 function profRow(p) {
 return '<li class="prof-row">' +
 '<span class="rank">' + h(p.rank) + '</span>' +
-'<div class="t-cell"><span class="pmark-row">' + profMark(p.slug, p.sphereCode) + '</span>' +
+'<div class="t-cell">' +
 '<a class="t" href="#/professions/' + p.slug + '">' + h(p.title) + '</a>' +
 '<span class="d">' + h(p.desc) + '</span></div>' +
-'<div class="meta"><span class="sph">' + sphereIcon(p.sphereCode) + h(p.sphere) + '</span>' +
+'<div class="meta"><span class="sph">' + h(p.sphereCode) + ' · ' + h(p.sphere) + '</span>' +
 '<div class="metrics"><span class="idx' + idxClass(p.index) + '" title="Индекс спроса">' + p.index + '</span>' +
 '<span class="gr" title="Рост вакансий к 2030">+' + p.growth + '%' + sparkline(p.slug, p.growth) + '</span>' +
 '<span class="sal">' + h(p.salary) + '</span></div></div>' +
-'<div class="row-acts">' + favButton(p, 'fav-row') +
-'<button class="cmp" type="button" data-slug="' + p.slug + '" aria-pressed="false" aria-label="Сравнить: ' + h(p.title) + '" title="Добавить к сравнению">' +
-'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>' +
-'</button></div></li>';
+'<div class="row-acts">' +
+'<button class="cmp" type="button" data-slug="' + p.slug + '" aria-pressed="false" aria-label="Сравнить: ' + h(p.title) + '" title="Добавить к сравнению">Сравнить</button>' +
+'</div></li>';
 }
 function parseExamParam(str) {
 if (!str) return [];
@@ -3278,7 +3272,7 @@ app.innerHTML = '<div class="view">' +
 '</section>' +
 photoHero('professions') +
 '<div class="toolbar">' +
-'<label class="search-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+'<label class="search-field">' +
 '<input id="profSearch" type="text" placeholder="Найти профессию: инженер, данные, право…" value="' + h(st.q) + '" aria-label="Поиск по профессиям"></label>' +
 '<div class="sort" id="profSort">' +
 sortBtn('index', 'По индексу', st.sort) +
@@ -3287,7 +3281,6 @@ sortBtn('salary', 'По зарплате', st.sort) +
 sortBtn('alpha', 'По алфавиту', st.sort) +
 '</div>' +
 '<button class="btn btn-sm dice-btn" id="randomProf" type="button" title="Открыть случайную профессию">' +
-'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7z"/><path d="M12 12v9.5M3 7l9 5 9-5"/></svg>' +
 '<span>Мне повезёт</span>' +
 '</button>' +
 '</div>' +
@@ -3801,7 +3794,7 @@ app.innerHTML = '<div class="view">' +
 '<section class="hero" style="padding:44px 0 26px">' +
 '<p class="eyebrow">Раздел · Избранное</p>' +
 '<h1 class="display" style="font-size:clamp(30px,4.6vw,50px)">Избранные <em>профессии</em></h1>' +
-'<p class="lead">Профессии, отмеченные звёздочкой. Список хранится только в этом браузере и не ограничен по количеству; сравнение по-прежнему вмещает до трёх позиций.</p>' +
+'<p class="lead">Сохранённые профессии. Список хранится только в этом браузере и не ограничен по количеству; сравнение по-прежнему вмещает до трёх позиций.</p>' +
 (list.length ? '<div class="fav-print-head"><p class="label">Подборка для класса</p>' +
 '<h2 class="sec">' + list.length + ' ' + plural(list.length, 'профессия', 'профессии', 'профессий') + ' для обсуждения</h2>' +
 '<p class="muted">Атлас «Pathway» · данные собраны 26 октября 2026 · проходные баллы — приёмные кампании 2024–2025</p></div>' +
@@ -3813,7 +3806,7 @@ app.innerHTML = '<div class="view">' +
 ? '<div class="fgrid fav-grid">' + list.map(fcard).join('') + '</div>' +
 '<p class="mono tiny" style="margin-top:16px;color:var(--ink-4)">' + list.length + ' ' +
 plural(list.length, 'профессия', 'профессии', 'профессий') + ' в избранном. Отметки сохраняются после перезагрузки страницы.</p>'
-: '<div class="empty">' + ES_FAV + '<b>Пока пусто</b>Добавляйте профессии звёздочкой в каталоге или на странице профессии. <a href="#/professions">Перейти в каталог</a></div>') +
+: '<div class="empty">' + ES_FAV + '<b>Пока пусто</b>Откройте профессию и добавьте её в избранное. <a href="#/professions">Перейти в каталог</a></div>') +
 '</div>';
 var clear = document.getElementById('favClear');
 if (clear) clear.addEventListener('click', function () {
@@ -3850,7 +3843,7 @@ app.innerHTML = '<div class="view">' +
 '</section>' +
 photoHero('universities') +
 '<div class="toolbar">' +
-'<label class="search-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+'<label class="search-field">' +
 '<input id="uniSearch" type="text" placeholder="Вуз, регион, город или направление…" value="' + h(st.q) + '" aria-label="Поиск по вузам"></label>' +
 '<div class="sort" id="uniSort">' +
 sortBtn('avg', 'По баллу', st.sort) +
@@ -4027,7 +4020,7 @@ app.innerHTML = '<div class="view">' +
 '</section>' +
 photoHero('colleges') +
 '<div class="toolbar">' +
-'<label class="search-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+'<label class="search-field">' +
 '<input id="colSearch" type="text" placeholder="Специальность: программирование, медицина…" value="' + h(st.q) + '" aria-label="Поиск по колледжам"></label>' +
 '<div class="sort" id="colSort">' +
 sortBtn('count', 'По числу колледжей', st.sort) +
@@ -4130,7 +4123,7 @@ app.innerHTML = '<div class="view">' +
 '</section>' +
 photoHero('specialties') +
 '<div class="toolbar">' +
-'<label class="search-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+'<label class="search-field">' +
 '<input id="specSearch" type="text" placeholder="Направление, код или город…" value="' + h(st.q) + '" aria-label="Поиск по направлениям"></label>' +
 '<div class="sort" id="specSort">' +
 sortBtn('count', 'По числу вузов', st.sort) +
@@ -4446,7 +4439,7 @@ return '<article class="q-card"><span class="q-num">' + (i + 1 < 10 ? '0' : '') 
 '</div>' +
 '<div class="panel reveal lesson-cta">' +
 '<div><p class="label">Следующий шаг</p><p class="lesson-cta-title">Соберите подборку для класса</p>' +
-'<p class="muted">Отметьте профессии звёздочкой в каталоге, затем распечатайте список с шапкой и датой данных.</p></div>' +
+'<p class="muted">Откройте профессии и добавьте их в избранное, затем распечатайте список с шапкой и датой данных.</p></div>' +
 '<div class="hero-cta" style="margin:0"><a class="btn btn-primary btn-sm" href="#/professions">В каталог →</a>' +
 '<a class="btn btn-sm" href="#/favorites">Избранное</a></div>' +
 '</div>' +
@@ -5060,7 +5053,7 @@ printCover(p.sphereCode + ' · ' + p.sphere, p.title, p.desc, [
 ['Мин. балл', mb ? '≈' + mb : '—']
 ]) +
 '<header class="detail-head">' +
-'<div class="detail-mark">' + profMark(p.slug, p.sphereCode) + '</div>' +
+
 '<p class="eyebrow" style="margin-top:18px">' + h(p.sphereCode) + ' · ' + h(p.sphere) + '</p>' +
 '<h1>' + h(p.title) + '</h1>' +
 '<p class="lead">' + h(p.desc) + '</p>' +
@@ -5073,9 +5066,9 @@ printCover(p.sphereCode + ' · ' + p.sphere, p.title, p.desc, [
 '<div class="hero-cta">' +
 '<a class="btn btn-primary btn-sm" href="#/quiz">Проверить шансы</a>' +
 '<a class="btn btn-sm" href="#/professions?sphere=' + h(p.sphereCode) + '">Ещё в этой сфере</a>' +
-'<button class="btn btn-sm" id="addCmp" aria-pressed="' + (inCmp ? 'true' : 'false') + '">' + (inCmp ? 'В сравнении ✓' : 'Добавить к сравнению') + '</button>' +
+'<button class="btn btn-sm" id="addCmp" aria-pressed="' + (inCmp ? 'true' : 'false') + '">' + (inCmp ? 'В сравнении' : 'Добавить к сравнению') + '</button>' +
 '<button class="btn btn-sm fav-detail" type="button" data-fav="' + h(p.slug) + '" data-title="' + h(p.title) + '" aria-pressed="' + (inFav ? 'true' : 'false') + '">' +
-FAV_ICON + '<span class="fav-txt">' + (inFav ? 'В избранном' : 'В избранное') + '</span></button>' +
+'<span class="fav-txt">' + (inFav ? 'В избранном' : 'В избранное') + '</span></button>' +
 '<button class="btn btn-sm" type="button" data-print="1">Печать</button>' +
 '</div>' +
 photoFigure(p.sphereCode) +
@@ -5120,7 +5113,7 @@ addBtn.addEventListener('click', function () {
 toggleCompare(p.slug);
 var on = compare.has(p.slug);
 addBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-addBtn.textContent = on ? 'В сравнении ✓' : 'Добавить к сравнению';
+addBtn.textContent = on ? 'В сравнении' : 'Добавить к сравнению';
 });
 requestAnimationFrame(function () {
 var bar = document.querySelector('.pp-bar i');
@@ -6020,7 +6013,7 @@ return '<button class="chip" type="button" data-sim-boost="' + h(s) + '" aria-pr
 '<div class="slider-box"><div class="row"><span class="big" id="simDeltaVal">+' + st.delta + '</span><span class="hint">баллов</span></div>' +
 '<input id="simDelta" type="range" min="0" max="25" step="1" value="' + st.delta + '" style="--p:' + Math.round(st.delta / 25 * 100) + '%" aria-label="Добавка к баллам"></div>' +
 '<div class="quick">' + [3, 5, 10, 15].map(function (v) {
-return '<button type="button" data-sim-delta="' + v + '">' + (v === st.delta ? '✓ +' + v : '+' + v) + '</button>';
+return '<button type="button" data-sim-delta="' + v + '">' + '+' + v + '</button>';
 }).join('') + '</div></div>' +
 '</div>' +
 '<div class="sim-foot">' +
@@ -6114,7 +6107,7 @@ delta.style.setProperty('--p', Math.round(st.delta / 25 * 100) + '%');
 simSetLabel(document.getElementById('simDeltaVal'), st.delta);
 quick.querySelectorAll('button').forEach(function (x) {
 var v = Number(x.getAttribute('data-sim-delta'));
-x.textContent = (v === st.delta ? '✓ +' + v : '+' + v);
+x.textContent = '+' + v;
 });
 simUpdate(st);
 });
@@ -6243,7 +6236,7 @@ var out = '<div class="quiz-steps">';
 names.forEach(function (n, i) {
 var idx = i + 1;
 var cls = idx < step ? 'done' : (idx === step ? 'now' : '');
-out += '<div class="qstep ' + cls + '"><span class="dot">' + (idx < step ? '✓' : idx) + '</span><span>' + n + '</span></div>';
+out += '<div class="qstep ' + cls + '"><span class="dot">' + idx + '</span><span>' + n + '</span></div>';
 if (i < names.length - 1) out += '<div class="qline ' + (idx < step ? 'on' : '') + '"><i></i></div>';
 });
 return out + '</div>';
@@ -6376,7 +6369,7 @@ return '<h2>Какие экзамены ЕГЭ выбраны?</h2>' +
 var on = st.exams.indexOf(s) >= 0;
 return '<button class="exam" data-exam="' + s + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
 '<span class="c">' + SUBJ_CODE[s] + '</span><span class="n">' + SUBJ_FULL[s] + '</span>' +
-'<span class="tick">✓</span></button>';
+'</button>';
 }).join('') + '</div>' +
 '<div class="math-level" id="mathLevelBox" ' + (st.exams.indexOf('Мат') >= 0 ? '' : 'hidden') + '><p class="label">Уровень математики</p><div class="math-level-grid"><button type="button" class="math-level-btn" data-math-level="profile" aria-pressed="' + ((st.mathLevel || 'profile') === 'profile' ? 'true' : 'false') + '"><b>Профильный</b><span>Для технических, ИТ и экономических программ</span></button><button type="button" class="math-level-btn" data-math-level="basic" aria-pressed="' + (st.mathLevel === 'basic' ? 'true' : 'false') + '"><b>Базовый</b><span>Для программ, где не нужен профильный экзамен</span></button></div></div>' +
 '<div class="quiz-foot"><span class="quiz-count" id="examCount">' + st.exams.length + ' из 3 выбрано</span>' +
@@ -6790,7 +6783,7 @@ return '<h2>Какие предметы ОГЭ выбраны?</h2>' +
 var on = st.exams.indexOf(s) >= 0;
 return '<button class="exam" data-exam="' + s + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
 '<span class="c">' + s + '</span><span class="n">' + OGE_FULL[s] + '</span>' +
-'<span class="tick">✓</span></button>';
+'</button>';
 }).join('') + '</div>' +
 '<div class="quiz-foot"><span class="quiz-count" id="examCount">' + st.exams.length + ' из 2 выбрано</span>' +
 '<div class="quiz-nav"><button class="btn btn-primary" data-next ' + (st.exams.length ? '' : 'disabled') + '>Дальше →</button></div></div>' +
@@ -6949,18 +6942,12 @@ document.documentElement.classList.toggle('theme-light', THEME === 'light');
 document.documentElement.classList.toggle('theme-dark', THEME === 'dark');
 var b = document.getElementById('atlasTheme');
 if (b) {
-var i = b.querySelector('.tt-ico');
-if (i) {
-i.innerHTML = THEME === 'light'
-? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
-: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>';
-}
 var t = b.querySelector('.tt-label');
 if (t) t.textContent = THEME === 'light' ? 'Тёмная' : 'Светлая';
 b.setAttribute('aria-label', THEME === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему');
 }
 var meta = document.querySelector('meta[name="theme-color"]');
-if (meta) meta.setAttribute('content', THEME === 'light' ? '#fbfaf7' : '#0e0f0e');
+if (meta) meta.setAttribute('content', THEME === 'light' ? '#f4efe4' : '#181510');
 var repaint = function () { renderHeatmap(); drawBubble(); };
 setTimeout(repaint, 0);
 }
@@ -6976,8 +6963,8 @@ if (!wrap) {
 wrap = document.createElement('div');
 wrap.className = 'atlas-tools';
 wrap.id = 'atlasTools';
-wrap.innerHTML = '<button id="atlasTheme" type="button" aria-label="Переключить тему"><span class="tt-ico" aria-hidden="true">◐</span><span class="tt-label">Тема</span></button>' +
-'<button id="atlasFocus" type="button" aria-label="Включить режим чтения" aria-pressed="false"><span class="tt-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M8 7h7M8 11h7"/></svg></span><span class="tt-label">Фокус</span></button>';
+wrap.innerHTML = '<button id="atlasTheme" type="button" aria-label="Переключить тему"><span class="tt-label">Тема</span></button>' +
+'<button id="atlasFocus" type="button" aria-label="Включить режим чтения" aria-pressed="false"><span class="tt-label">Фокус</span></button>';
 actions.insertBefore(wrap, actions.firstChild);
 document.getElementById('atlasTheme').addEventListener('click', function () {
 THEME = THEME === 'light' ? 'dark' : 'light';
@@ -7101,11 +7088,7 @@ var RUS_GEO = (function () {
 })();
 var RUS_SLAB = 34;   /* толщина объёма страны в единицах карты */
 var RUS_VIEW = { yaw: -0.18, pitch: 0.86, zoom: 1 };
-var RUS_ICO = {
-  play: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.2l11 6.8-11 6.8z"/></svg>',
-  pause: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
-  stop: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.6"/></svg>'
-};
+var RUS_ICO = { play: 'Пуск', pause: 'Пауза', stop: 'Стоп' };
 var mapState = null;
 
 function mapCities() {
@@ -8434,7 +8417,7 @@ return '<section class="enh-section"><div class="sec-head" style="margin-top:0">
 '<h2 class="sec">Профессии: балл, рост и масштаб</h2></div><a class="sec-link" href="#/admission">История баллов →</a></div>' +
 '<div class="panel" style="padding:16px"><div class="chart-canvas-wrap"><canvas id="bubbleChart" tabindex="0" role="img" aria-label="Bubble-график профессий: минимальный балл, рост вакансий и число программ"></canvas><div class="chart-tip" role="status" aria-live="polite" hidden></div></div>' +
 '<div class="chart-legend">' + SPHERES.map(function (s) {
-return '<span><i style="background:' + sphereColor(s.code) + ';background:var(--sph-h-' + s.code.replace('-', '') + ')"></i>' + h(s.code + ' · ' + s.name) + '</span>';
+return '<span><i style="background:' + sphereColor(s.code) + '"></i>' + h(s.code + ' · ' + s.name) + '</span>';
 }).join('') + '<span>Размер круга — число программ</span></div>' +
 '<div class="bubble-list" id="bubbleList"></div></div>' +
 '<p class="source-note">По горизонтали — минимальный проходной балл на бюджет по программам профессии, по вертикали — рост вакансий к 2030 году. ' +

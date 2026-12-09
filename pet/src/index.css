@@ -19,8 +19,8 @@
   bottom: 14%;
   height: 10px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(23, 18, 15, 0.25), transparent 68%);
-  filter: blur(1.5px);
+  background: none;
+  filter: none;
 }
 .pet-thought {
   position: absolute;
@@ -30,14 +30,14 @@
   margin-bottom: 10px;
   padding: 8px 13px;
   border-radius: 16px;
-  background: #ffffff;
-  color: #17120f;
+  background: #f7f2e8;
+  border: 1px solid #d8cebd;
+  color: #191712;
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   white-space: nowrap;
-  box-shadow: 0 8px 24px rgba(23, 18, 15, 0.14);
   pointer-events: none;
 }
 .pet-thought::after {
@@ -48,7 +48,9 @@
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  background: #ffffff;
+  background: #f7f2e8;
+  border-right: 1px solid #d8cebd;
+  border-bottom: 1px solid #d8cebd;
   transform: translateX(-50%) rotate(45deg);
 }
 .pet-thought::before {
@@ -59,8 +61,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: -7px 6px 0 -1px #ffffff;
+  background: #f7f2e8;
 }
 .pet-badge {
   position: absolute;
@@ -83,17 +84,16 @@
   height: 26px;
   border-radius: 50%;
   background: var(--accent, #ff4d2e);
-  color: #ffffff;
+  color: #fff7f1;
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 6px 16px rgba(23, 18, 15, 0.2);
-  transition: transform 0.18s ease;
+  transition: none;
 }
 .pet-badge:hover span,
 .pet-badge:focus-visible span {
-  transform: scale(1.1);
+  transform: none;
 }
 .pet-badge:focus-visible {
   outline: 2px solid var(--accent, #ff4d2e);
@@ -277,7 +277,7 @@
   position: absolute;
   inset: -12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 77, 46, 0.38), transparent 65%);
+  background: none;
   pointer-events: none;
   animation: pet-glow 0.85s ease-out forwards;
 }

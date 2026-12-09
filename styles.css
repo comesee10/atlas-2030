@@ -2685,3 +2685,153 @@ background:var(--bg-2);background-image:none;border-color:var(--rule);box-shadow
 .rail-sticky{box-shadow:none}
 .spark{color:var(--up)}
 .spark.is-dn{color:var(--down)}
+
+/* ============================================================
+   Финальная тихая редакционная тема.
+   Убираем декоративные эффекты, оставляем бумагу, чернила и коралл.
+   ============================================================ */
+
+:root{
+  --bg:#181510;--bg-2:#211d16;--panel:#241f18;--panel-2:#2c261d;
+  --rule:#3a3328;--rule-2:#4a4133;
+  --ink:#f0e9db;--ink-2:#c9c0b1;--ink-3:#9c9282;--ink-4:#7e7465;
+  --accent:#ff6b4a;--accent-deep:#d94a2c;--accent-ink:#ff8f73;--accent-soft:#33201a;
+  --accent-2:#b8864f;--ok:#7fa07e;--bad:#c76b5a;--warn:#c49a4a;
+  --on-accent:#1a100b;--shadow:none;--r:6px;
+  color-scheme:dark;
+}
+.theme-light{
+  color-scheme:light;
+  --bg:#f4efe4;--bg-2:#eee7d9;--panel:#f8f3e9;--panel-2:#e7dece;
+  --rule:#d8cebd;--rule-2:#c9bda8;
+  --ink:#191712;--ink-2:#3d3a32;--ink-3:#6b6458;--ink-4:#817767;
+  --accent:#e64a2e;--accent-deep:#c93a21;--accent-ink:#a82e18;--accent-soft:#f4dcd2;
+  --accent-2:#9a6a35;--ok:#3f6b4f;--bad:#9e3a2e;--warn:#8a641e;
+  --on-accent:#1a100b;--shadow:none;--r:6px;
+}
+
+/* Никаких теней, свечений и размытых слоёв. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.hdr,.tabbar,.nav,.palette-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hdr{background:var(--bg)!important}
+.tabbar{background:var(--bg)!important;border-top:1px solid var(--rule)!important}
+.palette-backdrop{background:rgba(20,18,14,.72)!important}
+body,.theme-light body{background-color:var(--bg)!important;background-image:none!important}
+.hero-home::before,.hero-home::after,.start-card::after,.hero::before,.hero-canvas{display:none!important}
+.hero-home h1.display em{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--accent-ink)!important;animation:none!important}
+.scroll-progress,.toc-progress{display:none!important}
+.boot-skel,.skel{display:none!important}
+.photo-fig:not(.is-ready){background:var(--panel-2)!important;animation:none!important}
+
+/* Поверхности: тёплая бумага вместо белых и чёрных карточек. */
+.panel,.kpi,.teach-panel,.teach-card,.fcard,.uni,.spec-card,.city-card,.geo-card,.cc,.sph-card,.radar-sec,.prof-graph,.cmp-card,.chart,.filter-panel,.lesson-plan,.salary-chart,.cal-card,.search-field,.seg-tabs,.nav-more-list,.palette-box,.toast,.gloss-tip{
+  background:var(--bg-2)!important;background-image:none!important;border-color:var(--rule)!important;box-shadow:none!important;
+}
+.theme-light :is(.chart-tip,.q-card,.teach-card,.ch-list li,.cmp-bar,.to-top,.tabbar,.role-switch,.graph-list .gl-group,.search-field,.seg-tabs,.filter-panel,.radar-verdict,.hero-home,.start-card,.palette-box,.toast,.gloss-tip){
+  background:var(--bg-2)!important;background-image:none!important;
+}
+.theme-light .ftr{background:var(--panel-2)!important;background-image:none!important}
+.theme-light .rus-stage{background:var(--panel-2)!important;background-image:none!important}
+.theme-light .teach-card:hover,.theme-light .q-card:hover{background:var(--bg-2)!important;background-image:none!important}
+.card-ph{border:1px solid var(--rule)!important}
+.cmp-table tbody th{border-right:1px solid var(--rule)!important}
+.cover-ov{background:rgba(20,18,14,.84)!important}
+.theme-light .cover-ov{background:rgba(20,18,14,.84)!important;color:#f4efe4!important}
+
+/* Hero и список маршрутов — открытая вёрстка, без «бенто» и рамок. */
+.hero-home,.theme-light .hero-home{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;padding:24px 0 0!important;margin-top:0!important;overflow:visible!important}
+.hero-home .start-card,.theme-light .hero-home .start-card{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;padding:0!important}
+.theme-light .tabbar{background:var(--bg)!important}
+html.theme-light .view .hero-home,html.theme-dark .view .hero-home{background:transparent!important;background-image:none!important;border:0!important}
+html.theme-light .hero-home .start-card.start-card,html.theme-dark .hero-home .start-card.start-card{background:transparent!important;background-image:none!important;border:0!important}
+html.theme-light .tabbar.tabbar,html.theme-dark .tabbar.tabbar{background:var(--bg)!important}
+.start-card .start-route:first-of-type{border-top:1px solid var(--rule)}
+.start-routes{gap:0}
+
+/* Фотокарточки сфер: снимок сверху, текст на бумаге, без градиентной заливки. */
+.sph-card{display:flex!important;flex-direction:column!important;background:var(--bg-2)!important;border-radius:var(--r)!important;overflow:hidden!important}
+.sph-card .sph-ph{position:relative!important;inset:auto!important;z-index:0!important;height:clamp(130px,17vw,170px)!important;flex:0 0 auto!important;background:var(--panel-2)!important;transform:none!important}
+.sph-card .sph-ph img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.sph-card .sph-body{position:relative!important;z-index:1!important;min-height:0!important;justify-content:flex-start!important;padding:13px 14px 15px!important;background:var(--bg-2)!important;color:var(--ink)!important;text-shadow:none!important}
+.sph-card.has-photo::after{display:none!important}
+.sph-body .c{color:var(--accent-ink)!important}
+.sph-body .n{color:var(--ink)!important}
+.sph-body .m{color:var(--ink-3)!important}
+.sph-card:hover .sph-ph{transform:none!important}
+@media (max-width:760px){.sph-card .sph-ph{height:120px!important}}
+
+/* Ровные заливки вместо градиентов в данных. */
+.bar-fill,.pp-bar i,.radar-bar-track i,.qline i,.salary-fill{background:var(--accent)!important;background-image:none!important}
+.btn,.btn-primary,.nav a.nav-cta{background-image:none!important;box-shadow:none!important}
+.btn-primary,.theme-light .btn-primary{background:var(--accent)!important;color:var(--on-accent)!important;border-color:transparent!important}
+.btn-primary:hover,.theme-light .btn-primary:hover{background:var(--accent-deep)!important;box-shadow:none!important}
+.btn-primary::after{display:none!important}
+
+/* Боковые полоски и «жидкие» линии убираем. */
+.eyebrow::before{display:none!important}
+.rich h2{padding-left:0!important;border-left:0!important}
+.index-tooltip{border-left:0!important;border-radius:var(--r)!important;background:var(--panel-2)!important}
+.hf::after{display:none!important}
+.start-arrow,.spec-arrow{transition:none!important}
+.start-route:hover .start-arrow,.spec-card:hover .spec-arrow,.city-card:hover .spec-arrow,.ind-card:hover .spec-arrow,.geo-card:hover .spec-arrow{transform:none!important;gap:6px!important}
+
+/* Спокойный скроллбар без коралловой полосы. */
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:var(--bg)}
+*::-webkit-scrollbar-thumb{background:var(--rule-2);border-radius:0}
+*::-webkit-scrollbar-thumb:hover{background:var(--ink-4)}
+*::-webkit-scrollbar-corner{background:var(--bg)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--rule-2) var(--bg)}}
+
+/* Ховер только там, где он помогает понять действие, без подъёма и свечения. */
+.fcard,.spec-card,.city-card,.geo-card,.cc,.uni,.sph-card,.panel,.teach-card,.stat,.to-top,.tilt{transition:border-color .15s ease,background-color .15s ease,color .15s ease!important}
+.fcard:hover,.spec-card:hover,.city-card:hover,.geo-card:hover,.cc:hover,.uni:hover,.sph-card:hover,.panel:hover,.teach-card:hover,.stat:hover,.tilt:hover,.to-top:hover{transform:none!important;box-shadow:none!important}
+.stat:hover .v{transform:none!important;text-shadow:none!important}
+.city-dot{animation:none!important}
+.status::before{box-shadow:none!important}
+
+/* Шапка и нижняя навигация без иконок. */
+.search-btn{width:auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important}
+.search-btn span{display:inline!important}
+.fav-open{width:auto!important;min-width:0!important}
+.fav-label{display:inline!important}
+.fav-count{position:static!important;min-width:0!important;height:auto!important;padding:0!important;background:none!important;color:var(--accent-ink)!important;font-family:var(--mono)!important;font-size:10px!important;line-height:1!important}
+.fav-count[hidden]{display:none!important}
+.rus-ctrl button{width:auto!important;min-width:36px!important;padding:0 9px!important;font-size:11px!important;letter-spacing:.02em!important}
+.atlas-tools a,.atlas-tools button{width:auto!important;min-width:0!important;padding:0 9px!important}
+.atlas-tools .tt-label{display:inline!important}
+.atlas-tools-slot{width:120px!important}
+@media (min-width:1100px){.atlas-tools{width:120px!important;justify-content:space-between!important}}
+.tabbar a{padding:12px 4px!important;gap:0!important}
+.to-top{width:auto!important;height:34px!important;padding:0 10px!important;border-radius:var(--r)!important;font-family:var(--mono)!important;font-size:10px!important;letter-spacing:.05em!important;text-transform:uppercase!important;background:var(--bg-2)!important;color:var(--ink-2)!important}
+.to-top .tt-arrow,.to-top .tt-ring{display:none!important}
+.prof-row .cmp{width:auto!important;min-width:0!important;padding:0 8px!important;font-family:var(--mono)!important;font-size:10px!important;letter-spacing:.03em!important;color:var(--ink-3)!important}
+.fav-detail .fav-txt{display:inline!important}
+
+@media (max-width:1240px){
+  .fav-open{display:none!important}
+  .search-btn kbd{display:none!important}
+}
+@media (max-width:760px){
+  .fav-open{display:none!important}
+  .hdr-actions{gap:4px!important}
+}
+
+/* Две карточки в ряд вместо трёх. */
+@media (min-width:900px){
+  .fgrid,.card-grid,.spec-grid,.adv-grid,.cal-grid,.geo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Приглушённые земляные цвета данных вместо радуги. */
+:root{
+  --sph-D01:#d9694f;--sph-D02:#b97c3c;--sph-D03:#6f8a63;--sph-D04:#587481;
+  --sph-D05:#806b83;--sph-D06:#a66464;--sph-D07:#8b854f;--sph-D08:#92706f;
+  --sph-D09:#56756f;--sph-D10:#80694f;
+  --up:#6f8a63;--down:#b25a4c;
+}
+.theme-light{
+  --sph-D01:#c94a30;--sph-D02:#a56a2f;--sph-D03:#4f6b4f;--sph-D04:#4b6470;
+  --sph-D05:#705a74;--sph-D06:#95565a;--sph-D07:#6f6a3a;--sph-D08:#7f5c5f;
+  --sph-D09:#44645f;--sph-D10:#705a42;
+  --up:#3f6b4f;--down:#9e3a2e;
+}
