@@ -132,6 +132,24 @@ function pageFile(route) {
   return path.join(ROOT, rel, 'index.html');
 }
 
+/* Первый экран главной лежит прямо в index.html: на медленной сети текст
+   и форма видны до загрузки данных. app.js заменит разметку той же самой. */
+function renderHomeApp(atlas) {
+  const dom = createSession(atlas);
+  const win = dom.window;
+  win.history.replaceState({}, '', urlFor('/'));
+  win.__atlasRoute();
+  const main = win.document.querySelector('#app');
+  const html = main ? main.innerHTML : '';
+  dom.window.close();
+  return html;
+}
+
+function withHome(indexText, homeHtml) {
+  return indexText.replace(/(<main id="app"[^>]*>)[\s\S]*?(<\/main>)/,
+    (_, open, close) => open + homeHtml + close);
+}
+
 /* Старый адрес переименованного вуза: мгновенный редирект на новую карточку.
    Страницу не кладём в sitemap, но файл оставляем, чтобы ссылки не вели в 404. */
 function redirectPage(to) {
@@ -244,6 +262,17 @@ function main() {
     }
   }
 
+  /* Статический первый экран главной. */
+  let homeDiff = false;
+  const indexFile = path.join(ROOT, 'index.html');
+  const indexRaw = fs.readFileSync(indexFile, 'utf8');
+  const indexBom = indexRaw.charCodeAt(0) === 0xFEFF ? '\uFEFF' : '';
+  const indexText = indexRaw.replace(/^\uFEFF/, '');
+  const homeHtml = renderHomeApp(atlas);
+  const expectedIndex = indexBom + withHome(indexText, homeHtml);
+  homeDiff = expectedIndex !== indexRaw;
+  if (!CHECK && homeDiff) fs.writeFileSync(indexFile, expectedIndex);
+
   const map = sitemap(routes, dataLastmod());
   const mapFile = path.join(ROOT, 'sitemap.xml');
   const mapDiff = !fs.existsSync(mapFile) || fs.readFileSync(mapFile, 'utf8') !== map;
@@ -266,9 +295,10 @@ function main() {
 
   const total = pages.length + redirectFiles.length + 1;
   if (CHECK) {
-    const problems = stale.length + missing.length + (mapDiff ? 1 : 0) + orphans.length;
+    const problems = stale.length + missing.length + (mapDiff ? 1 : 0) + (homeDiff ? 1 : 0) + orphans.length;
     for (const r of missing) console.error('MISSING ' + r + '/');
     for (const r of stale) console.error('STALE   ' + r + '/');
+    if (homeDiff) console.error('STALE   index.html (главная)');
     if (mapDiff) console.error('STALE   sitemap.xml');
     for (const r of orphans) console.error('ORPHAN  ' + r + '/');
     console.log('prerender --check: ' + (problems ? 'FAIL (' + problems + ')' : 'OK') + ', страниц: ' + total);

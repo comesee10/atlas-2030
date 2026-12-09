@@ -651,7 +651,7 @@ function photoPlate(key, alt, sizes) {
   var set = p.big > 800 ? ' srcset="' + h(small) + ' 800w, ' + h(big) + ' ' + p.big + 'w" ' : '';
   return '<figure class="photo-fig cover">' +
     '<div class="cover-img"><img src="' + h(small) + '"' + set +
-    ' sizes="' + (sizes || '(max-width:760px) 92vw, 1152px') + '" alt="' + h(alt || p.alt) + '" loading="lazy" decoding="async">' +
+    ' sizes="' + (sizes || '(max-width:760px) 92vw, 1152px') + '" alt="' + h(alt || p.alt) + '" loading="eager" fetchpriority="high" decoding="async">' +
     '<div class="cover-ov"><span class="cover-name">' + h(alt || p.alt) + '</span></div></div>' +
     '<figcaption>' + photoCreditOf(key) + '</figcaption></figure>';
 }
@@ -795,7 +795,7 @@ function photoHero(seed, note) {
   var big = photoSrc(key, String(p.big));
   return '<figure class="hero-ph">' +
     '<img src="' + h(small) + '" srcset="' + h(small) + ' 800w, ' + h(big) + ' ' + p.big + 'w" ' +
-    'sizes="100vw" alt="' + h(note || p.alt) + '" loading="lazy" decoding="async">' +
+    'sizes="100vw" alt="' + h(note || p.alt) + '" loading="eager" fetchpriority="high" decoding="async">' +
     '<figcaption><span>' + h(note || p.alt) + '</span>' + photoCreditOf(key) + '</figcaption></figure>';
 }
 var ES_SEARCH = '';
@@ -826,7 +826,7 @@ function photoFigure(code, alt) {
   var small = spherePhoto(code, '800');
   return '<figure class="photo-fig cover">' +
     '<div class="cover-img"><img src="' + h(big) + '" srcset="' + h(small) + ' 800w, ' + h(big) + ' 1600w" sizes="(max-width:760px) 92vw, 1152px" ' +
-    'alt="' + h(alt || ('Профессии в сфере «' + (SPHERE_DESC[code] || '') + '»')) + '" loading="lazy" decoding="async">' +
+    'alt="' + h(alt || ('Профессии в сфере «' + (SPHERE_DESC[code] || '') + '»')) + '" loading="eager" fetchpriority="high" decoding="async">' +
     '<div class="cover-ov"><span class="cover-code">' + h(code) + '</span>' +
     '<span class="cover-name">' + h(SPHERE_DESC[code] || '') + '</span></div></div>' +
     '<figcaption>' + photoCredit(code) + '</figcaption></figure>';
@@ -2067,30 +2067,27 @@ app.innerHTML = '<div class="view" style="padding:70px 0">' +
 '<div class="hero-cta"><a class="btn btn-primary" href="#/professions">Каталог профессий</a>' +
 '<a class="btn" href="#/quiz">Опросник</a></div></div>';
 }
-var io = null;
+var seenCards = typeof WeakSet === 'function' ? new WeakSet() : null;
+/* Мягкое появление только у карточек, которые появились после фильтра
+   или сортировки. Первый экран и обычный скролл ничего не скрывают. */
 function initReveal(root) {
-var els = (root || app).querySelectorAll('.reveal');
-if (!els.length) return;
-if (noMotion) {
-els.forEach(function (e) { e.classList.add('in'); });
-return;
-}
-if (!('IntersectionObserver' in window)) {
-els.forEach(function (e) { e.classList.add('in'); });
-return;
-}
-/* Каскад только для первого экрана: восемь карточек по 40 мс. */
-els.forEach(function (e, i) {
-if (i < 8) e.style.setProperty('--rd', (i * 0.04).toFixed(2) + 's');
+if (noMotion || !root || root === app) return;
+var cards = root.querySelectorAll('.fcard,.spec-card,.city-card,.geo-card,.cc,.uni,.adv-card,.prof-card,.teach-card,.prof-row');
+if (!cards.length) return;
+cards.forEach(function (el, i) {
+if (seenCards && seenCards.has(el)) return;
+if (seenCards) seenCards.add(el);
+if (!el.animate) return;
+el.animate([
+{ opacity: 0, transform: 'translateY(8px)' },
+{ opacity: 1, transform: 'none' }
+], {
+duration: 180,
+delay: Math.min(i, 8) * 18,
+easing: 'cubic-bezier(.22,1,.36,1)',
+fill: 'none'
 });
-if (!io) {
-io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) {
-if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
 });
-}, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-}
-els.forEach(function (e) { io.observe(e); });
 }
 /* FLIP для списков: запоминаем позиции карточек до перерисовки и
    возвращаем их на место анимацией. Только transform, 220 мс. */

@@ -165,8 +165,8 @@ main{min-height:60vh;padding-bottom:80px}
    иначе он уезжает вниз и создаёт скачок CLS. */
 .booting .ftr{display:none}
 /* flow-root не даёт верхнему отступу первой секции сдвигать сам main. */
-.view{display:flow-root;animation:viewIn .22s var(--ease-out) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view{display:flow-root}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
 .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:26px;height:2px;background:currentColor;display:block}
 h1.display{font-family:var(--serif);font-weight:700;font-size:var(--fs-h1);line-height:1.03;letter-spacing:-.02em;margin-top:18px}
@@ -613,8 +613,8 @@ font-size:13px;z-index:120;transition:opacity .2s,transform .2s;box-shadow:var(-
 .ftr-col a{color:var(--ink-2);width:fit-content}
 .ftr-col a:hover{color:var(--accent)}
 .ftr-col .muted{font-size:12.5px;line-height:1.6}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .26s var(--ease-out),transform .26s var(--ease-out);transition-delay:var(--rd,0s)}
-.reveal.in{opacity:1;transform:none}
+/* Контент всегда виден: появление при скролле больше не скрывает текст и фото. */
+.reveal,.reveal.in{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .data-date{
 margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
@@ -1548,8 +1548,8 @@ table.adm-table td .code{font-size:10px;line-height:1.4}
 .theme-light .detail-mark{opacity:.3}
 @media (max-width:760px){.pmark-bg{width:58px;height:58px}.detail-mark{width:64px;height:64px;opacity:.16}}
 /* ---- переходы между разделами и смена темы ---- */
-.view{animation:viewIn .22s var(--ease-out) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view{animation:none}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.view{animation:none}}
 ::view-transition-old(root){animation:vtOut .18s var(--ease) both}
 ::view-transition-new(root){animation:vtIn .24s var(--ease-out) both}
@@ -1877,13 +1877,7 @@ border-radius:14px;background:linear-gradient(150deg,rgba(22,39,49,.8),rgba(13,2
 .btn.magnet:not(:disabled){transform:translate(var(--mx,0px),calc(var(--my,0px) - 1px))}
 @media (max-width:760px){.skel-grid{grid-template-columns:1fr}.skel-card:nth-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){.boot-skel .skel::after,.photo-fig:not(.is-ready){animation:none}}
-/* ---- скролл-анимации на нативном CSS (где поддерживается) ---- */
-@supports (animation-timeline:view()){
-@media (prefers-reduced-motion:no-preference){
-.reveal{animation:revealView linear both;animation-timeline:view();animation-range:entry 4% cover 26%}
-}
-}
-@keyframes revealView{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* Появление при скролле отключено: текст и фотографии не должны исчезать. */
 .fav-print-head{display:none}
 /* ---- печатная подборка для урока ---- */
 @media print{
@@ -2834,4 +2828,13 @@ html.theme-light .tabbar.tabbar,html.theme-dark .tabbar.tabbar{background:var(--
   --sph-D05:#705a74;--sph-D06:#95565a;--sph-D07:#6f6a3a;--sph-D08:#7f5c5f;
   --sph-D09:#44645f;--sph-D10:#705a42;
   --up:#3f6b4f;--down:#9e3a2e;
+}
+
+/* Живой отклик карточек: только изображение, рамка и подпись. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card-ph>img,.sph-ph img,.cover-img img{transition:transform .35s var(--ease-out)}
+  .cc:hover .card-ph>img,.city-card:hover .card-ph>img,.geo-card:hover .card-ph>img,
+  .sph-card:hover .sph-ph img,.hero-ph:hover img{transform:scale(1.03)}
+  .fcard:hover h3,.spec-card:hover h3,.cc:hover h3,.city-card:hover h3,.geo-card:hover h3,
+  .sph-card:hover .n{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 }
