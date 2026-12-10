@@ -6960,8 +6960,8 @@ if (!wrap) {
 wrap = document.createElement('div');
 wrap.className = 'atlas-tools';
 wrap.id = 'atlasTools';
-wrap.innerHTML = '<button id="atlasTheme" type="button" aria-label="Переключить тему"><span class="tt-label">Тема</span></button>' +
-'<button id="atlasFocus" type="button" aria-label="Включить режим чтения" aria-pressed="false"><span class="tt-label">Фокус</span></button>';
+wrap.innerHTML = '<button id="atlasTheme" type="button" aria-label="Переключить тему" title="Тема"><span class="tt-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="tt-label">Тема</span></button>' +
+'<button id="atlasFocus" type="button" aria-label="Включить режим чтения" aria-pressed="false" title="Режим чтения"><span class="tt-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.2"/></svg></span><span class="tt-label">Фокус</span></button>';
 actions.insertBefore(wrap, actions.firstChild);
 document.getElementById('atlasTheme').addEventListener('click', function () {
 THEME = THEME === 'light' ? 'dark' : 'light';

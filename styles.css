@@ -2784,32 +2784,30 @@ html.theme-light .tabbar.tabbar,html.theme-dark .tabbar.tabbar{background:var(--
 .city-dot{animation:none!important}
 .status::before{box-shadow:none!important}
 
-/* Шапка и нижняя навигация без иконок. */
-.search-btn{width:auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important}
-.search-btn span{display:inline!important}
-.fav-open{width:auto!important;min-width:0!important}
-.fav-label{display:inline!important}
-.fav-count{position:static!important;min-width:0!important;height:auto!important;padding:0!important;background:none!important;color:var(--accent-ink)!important;font-family:var(--mono)!important;font-size:10px!important;line-height:1!important}
+/* Шапка: компактные иконки с подсказками и счётчиками. */
+.search-btn{position:relative!important;width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;gap:0!important;justify-content:center!important}
+.search-btn svg{display:block!important;width:15px!important;height:15px!important}
+.fav-open{width:36px!important;min-width:36px!important}
+.fav-label{display:none!important}
+.fav-count{position:absolute!important;top:-5px!important;right:-5px!important;min-width:15px!important;height:15px!important;padding:0 4px!important;border-radius:999px!important;background:var(--accent)!important;color:var(--on-accent)!important;font-family:var(--mono)!important;font-size:9px!important;line-height:15px!important;text-align:center!important;font-weight:600!important}
 .fav-count[hidden]{display:none!important}
+.choice-btn kbd{position:absolute!important;top:-5px!important;right:-5px!important;min-width:15px!important;height:15px!important;padding:0 4px!important;border:0!important;border-radius:999px!important;background:var(--accent)!important;color:var(--on-accent)!important;font-family:var(--mono)!important;font-size:9px!important;line-height:15px!important;text-align:center!important}
+.choice-btn kbd:not([hidden]){display:block!important}
+.choice-btn kbd[hidden]{display:none!important}
+.atlas-tools a,.atlas-tools button{width:34px!important;min-width:34px!important;padding:0!important;justify-content:center!important}
+.atlas-tools .tt-ico{display:inline-flex!important}
+.atlas-tools .tt-label{display:none!important}
+.atlas-tools-slot{width:74px!important}
+@media (min-width:1100px){.atlas-tools{width:74px!important;gap:6px!important}}
+.atlas-tools.in-nav a,.atlas-tools.in-nav button{width:auto!important;min-width:0!important;padding:0 12px!important}
+.atlas-tools.in-nav .tt-label{display:inline!important}
 .rus-ctrl button{width:auto!important;min-width:36px!important;padding:0 9px!important;font-size:11px!important;letter-spacing:.02em!important}
-.atlas-tools a,.atlas-tools button{width:auto!important;min-width:0!important;padding:0 9px!important}
-.atlas-tools .tt-label{display:inline!important}
-.atlas-tools-slot{width:120px!important}
-@media (min-width:1100px){.atlas-tools{width:120px!important;justify-content:space-between!important}}
 .tabbar a{padding:12px 4px!important;gap:0!important}
 .to-top{width:auto!important;height:34px!important;padding:0 10px!important;border-radius:var(--r)!important;font-family:var(--mono)!important;font-size:10px!important;letter-spacing:.05em!important;text-transform:uppercase!important;background:var(--bg-2)!important;color:var(--ink-2)!important}
 .to-top .tt-arrow,.to-top .tt-ring{display:none!important}
 .prof-row .cmp{width:auto!important;min-width:0!important;padding:0 8px!important;font-family:var(--mono)!important;font-size:10px!important;letter-spacing:.03em!important;color:var(--ink-3)!important}
 .fav-detail .fav-txt{display:inline!important}
-
-@media (max-width:1240px){
-  .fav-open{display:none!important}
-  .search-btn kbd{display:none!important}
-}
-@media (max-width:760px){
-  .fav-open{display:none!important}
-  .hdr-actions{gap:4px!important}
-}
+@media (max-width:760px){.hdr-actions{gap:4px!important}}
 
 /* Две карточки в ряд вместо трёх. */
 @media (min-width:900px){

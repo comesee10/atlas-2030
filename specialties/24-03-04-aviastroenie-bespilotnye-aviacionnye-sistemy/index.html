@@ -33,9 +33,9 @@
 <meta name="twitter:title" content="Авиастроение: беспилотные авиационные системы (24.03.04): где учиться — Pathway">
 <meta name="twitter:description" content="Авиастроение: беспилотные авиационные системы, код 24.03.04: 1 вуз в 1 городе. Набор ЕГЭ: Рус + Мат + Физ. Минимальный балл на бюджет ≈245.">
 <meta name="twitter:image" content="https://comesee10.github.io/atlas-2030/og.png">
-<link rel="stylesheet" href="/atlas-2030/styles.css?v=20261209-2">
+<link rel="stylesheet" href="/atlas-2030/styles.css?v=20261210-1">
 <link rel="preload" href="/atlas-2030/data-core.js?v=20261104-1" as="script" fetchpriority="high">
-<link rel="preload" href="/atlas-2030/app.js?v=20261209-2" as="script" fetchpriority="high">
+<link rel="preload" href="/atlas-2030/app.js?v=20261210-1" as="script" fetchpriority="high">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none';">
 <!-- Тема ставится до первой отрисовки: иначе первый кадр тёмный, когда выбрана светлая. -->
 <script src="/atlas-2030/theme-boot.js?v=20261118-6"></script>
@@ -121,19 +121,18 @@
       <a class="nav-cta" href="/atlas-2030/#/quiz" data-route="/quiz">Подобрать профессию</a>
     </nav>
 
-    <div class="hdr-actions"><div class="atlas-tools" id="atlasTools"><button id="atlasTheme" type="button" aria-label="Включить тёмную тему"><span class="tt-label">Тёмная</span></button><button id="atlasFocus" type="button" aria-label="Включить режим чтения" aria-pressed="false"><span class="tt-label">Фокус</span></button></div>
+    <div class="hdr-actions"><div class="atlas-tools" id="atlasTools"><button id="atlasTheme" type="button" aria-label="Включить тёмную тему" title="Тема"><span class="tt-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"></path></svg></span><span class="tt-label">Тёмная</span></button><button id="atlasFocus" type="button" aria-label="Включить режим чтения" aria-pressed="false" title="Режим чтения"><span class="tt-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path><circle cx="12" cy="12" r="2.2"></circle></svg></span><span class="tt-label">Фокус</span></button></div>
       
       <button class="search-btn fav-open" id="openFav" aria-label="Избранное" title="Избранное">
-        <span class="fav-label">Избранное</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.45 4.96 5.48.8-3.96 3.86.93 5.46L12 16.3l-4.9 2.58.93-5.46L4.07 9.56l5.48-.8z"></path></svg>
         <span class="fav-count" id="favN" hidden="">0</span>
       </button>
       <button class="search-btn choice-btn" id="openChoice" aria-label="Мой выбор" title="Мой выбор" aria-haspopup="dialog">
-        <span>Мой выбор</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="12" height="14" rx="2"></rect><path d="M4 7v13h10"></path></svg>
         <kbd id="choiceN" hidden="">0</kbd>
       </button>
-      <button class="search-btn" id="openSearch" aria-label="Поиск ⌘K">
-        <span>Поиск</span>
-        <kbd aria-hidden="true">⌘K</kbd>
+      <button class="search-btn" id="openSearch" aria-label="Поиск ⌘K" title="Поиск ⌘K">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
       </button>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -222,8 +221,8 @@
 <script defer="" src="/atlas-2030/data-organizations-1.js?v=20261116-1"></script>
 <script defer="" src="/atlas-2030/data-organizations-2.js?v=20261116-1"></script>
 <script defer="" src="/atlas-2030/data-merges.js?v=20261116-1"></script>
-<script defer="" src="/atlas-2030/app.js?v=20261209-2"></script>
-<script defer="" src="/atlas-2030/pet/boot.js?v=20261209-2"></script>
+<script defer="" src="/atlas-2030/app.js?v=20261210-1"></script>
+<script defer="" src="/atlas-2030/pet/boot.js?v=20261210-1"></script>
 
 
 <div class="cmp-bar" role="region" aria-label="Панель сравнения профессий"><span class="n"><b id="cmpN">0</b> выбрано</span><button class="btn btn-sm btn-primary" id="cmpOpen">Сравнить</button><button class="clear" id="cmpClear">Очистить</button></div><div class="palette" id="cmpModal" hidden=""><div class="palette-backdrop" data-cmpclose=""></div><div class="palette-box wide" role="dialog" aria-modal="true" aria-label="Сравнение профессий"><div class="cmp-head"><p>Сравнение профессий</p><button class="cmp-close" data-cmpclose="">esc</button></div><div class="cmp-scroll" id="cmpBody"></div><div class="cmp-foot"><span class="mono tiny">Максимум 3 профессии · данные атласа</span><span class="cmp-hint">Прокрутите таблицу вбок →</span><button class="btn btn-sm" data-cmpclose="">Закрыть</button></div></div></div><div class="palette" id="choiceModal" hidden=""><div class="palette-backdrop" data-choice-close=""></div><div class="palette-box mid" role="dialog" aria-modal="true" aria-label="Мой выбор"><div class="cmp-head"><p>Мой выбор</p><button class="cmp-close" data-choice-close="">esc</button></div><div class="choice-body" id="choiceBody"></div><div class="cmp-foot"><span class="mono tiny">Хранится только в этом браузере</span><a class="btn btn-sm" href="/atlas-2030/#/compare">Открыть сравнение</a><button class="btn btn-sm" data-choice-close="">Закрыть</button></div></div></div></body></html>
